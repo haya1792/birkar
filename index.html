@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون علوم پایه هشتم</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Vazirmatn", "Tahoma", "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #e8f0fe 0%, #f5f7fa 100%);
+    color: #222;
+    padding: 20px;
+    line-height: 1.9;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.12);
+    padding: 30px 35px 40px;
+  }
+  header {
+    text-align: center;
+    border-bottom: 3px solid #1e88e5;
+    padding-bottom: 18px;
+    margin-bottom: 25px;
+  }
+  header h1 {
+    color: #1565c0;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+  header p { color: #555; font-size: .95rem; }
+
+  .section-title {
+    background: #1e88e5;
+    color: #fff;
+    display: inline-block;
+    padding: 6px 20px;
+    border-radius: 30px;
+    font-size: 1rem;
+    margin: 28px 0 15px;
+    font-weight: bold;
+  }
+
+  .question {
+    background: #fafbfc;
+    border: 1px solid #e3e7ed;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    transition: .2s;
+  }
+  .question:hover { border-color: #90caf9; }
+  .q-text { font-weight: 600; margin-bottom: 12px; display: block; }
+  .q-num {
+    background: #e3f2fd;
+    color: #1565c0;
+    border-radius: 50%;
+    width: 28px; height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    margin-left: 8px;
+    font-weight: bold;
+  }
+
+  .options label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .15s;
+    margin-bottom: 4px;
+  }
+  .options label:hover { background: #e3f2fd; }
+  .options input[type="radio"] { accent-color: #1e88e5; width: 17px; height: 17px; }
+
+  .tf-group { display: flex; gap: 25px; }
+  .tf-group label {
+    display: flex; align-items: center; gap: 8px;
+    cursor: pointer; padding: 6px 14px;
+    border-radius: 8px; transition: .15s;
+  }
+  .tf-group label:hover { background: #e3f2fd; }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #cfd8dc;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: .95rem;
+    margin-top: 6px;
+    transition: .2s;
+  }
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 3px rgba(30,136,229,.15);
+  }
+
+  .btn-area { text-align: center; margin-top: 35px; }
+  button {
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: bold;
+    padding: 13px 45px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: .25s;
+    box-shadow: 0 4px 12px rgba(30,136,229,.35);
+  }
+  #submitBtn { background: #1e88e5; color: #fff; }
+  #submitBtn:hover { background: #1565c0; transform: translateY(-2px); }
+  #resetBtn {
+    background: #eceff1; color: #37474f;
+    box-shadow: none; margin-right: 10px;
+  }
+  #resetBtn:hover { background: #cfd8dc; }
+
+  #result {
+    display: none;
+    margin-top: 30px;
+    padding: 22px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.15rem;
+  }
+  .result-pass { background: #e8f5e9; color: #2e7d32; border: 2px solid #66bb6a; }
+  .result-fail { background: #ffebee; color: #c62828; border: 2px solid #ef5350; }
+
+  .correct-answer {
+    display: block;
+    margin-top: 8px;
+    font-size: .88rem;
+    color: #2e7d32;
+    font-weight: normal;
+    background: #e8f5e9;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border-right: 4px solid #43a047;
+  }
+  .wrong-highlight {
+    background: #ffebee !important;
+    border-color: #ef5350 !important;
+  }
+  .right-highlight {
+    background: #e8f5e9 !important;
+    border-color: #66bb6a !important;
+  }
+  .score-line { font-size: 1.05rem; margin-top: 6px; color: #444; font-weight: normal; }
+
+  @media (max-width: 600px) {
+    .container { padding: 20px 15px; }
+    header h1 { font-size: 1.4rem; }
+    .tf-group { flex-direction: column; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>🧪 آزمون علوم تجربی پایه هشتم</h1>
+    <p>۱۸ سؤال | زمان پیشنهادی: ۳۰ دقیقه | نمره از ۱۸</p>
+  </header>
+
+  <!-- ============ بخش ۱: چند گزینه‌ای ============ -->
+  <span class="section-title">بخش اول: چند گزینه‌ای (۸ نمره)</span>
+
+  <div class="question" data-q="1">
+    <span class="q-text"><span class="q-num">۱</span> کدام مورد، از ویژگی‌های مشترک همهٔ موجودات زنده است؟</span>
+    <div class="options">
+      <label><input type="radio" name="q1" value="a"> حرکت از یک مکان به مکان دیگر</label>
+      <label><input type="radio" name="q1" value="b"> انجام تنفس سلولی و تولید انرژی</label>
+      <label><input type="radio" name="q1" value="c"> داشتن اسکلت داخلی</label>
+      <label><input type="radio" name="q1" value="d"> تولیدمثل جنسی</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="2">
+    <span class="q-text"><span class="q-num">۲</span> واحد ساختاری و عملکردی در بدن جانداران، کدام است؟</span>
+    <div class="options">
+      <label><input type="radio" name="q2" value="a"> بافت</label>
+      <label><input type="radio" name="q2" value="b"> اندام</label>
+      <label><input type="radio" name="q2" value="c"> سلول</label>
+      <label><input type="radio" name="q2" value="d"> دستگاه</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="3">
+    <span class="q-text"><span class="q-num">۳</span> کدام عنصر، در ساختار مولکول‌های آلی (مانند قندها و چربی‌ها) به‌طور اصلی وجود دارد؟</span>
+    <div class="options">
+      <label><input type="radio" name="q3" value="a"> کربن</label>
+      <label><input type="radio" name="q3" value="b"> آهن</label>
+      <label><input type="radio" name="q3" value="c"> سدیم</label>
+      <label><input type="radio" name="q3" value="d"> کلر</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="4">
+    <span class="q-text"><span class="q-num">۴</span> اندامک «میتوکندری» در سلول، چه وظیفه‌ای دارد؟</span>
+    <div class="options">
+      <label><input type="radio" name="q4" value="a"> ذخیرهٔ اطلاعات ژنتیکی</label>
+      <label><input type="radio" name="q4" value="b"> تولید انرژی (ATP) از طریق تنفس سلولی</label>
+      <label><input type="radio" name="q4" value="c"> ساخت پروتئین</label>
+      <label><input type="radio" name="q4" value="d"> فتوسنتز</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="5">
+    <span class="q-text"><span class="q-num">۵</span> در دستگاه گردش خون انسان، کدام رگ، خون را از قلب به بافت‌ها می‌برد؟</span>
+    <div class="options">
+      <label><input type="radio" name="q5" value="a"> سیاهرگ</label>
+      <label><input type="radio" name="q5" value="b"> سرخرگ</label>
+      <label><input type="radio" name="q5" value="c"> مویرگ</label>
+      <label><input type="radio" name="q5" value="d"> رگ لنفاوی</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="6">
+    <span class="q-text"><span class="q-num">۶</span> کدام‌یک از موارد زیر، یک تغییر شیمیایی است؟</span>
+    <div class="options">
+      <label><input type="radio" name="q6" value="a"> ذوب شدن یخ</label>
+      <label><input type="radio" name="q6" value="b"> پاره شدن کاغذ</label>
+      <label><input type="radio" name="q6" value="c"> سوختن چوب</label>
+      <label><input type="radio" name="q6" value="d"> حل شدن شکر در آب</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="7">
+    <span class="q-text"><span class="q-num">۷</span> در یک مدار الکتریکی ساده، اگر کلید باز باشد، چه اتفاقی می‌افتد؟</span>
+    <div class="options">
+      <label><input type="radio" name="q7" value="a"> جریان برقرار می‌شود و لامپ روشن می‌شود</label>
+      <label><input type="radio" name="q7" value="b"> مدار بسته است اما لامپ کم‌نور می‌شود</label>
+      <label><input type="radio" name="q7" value="c"> جریان قطع است و لامپ خاموش می‌ماند</label>
+      <label><input type="radio" name="q7" value="d"> باتری تخلیه می‌شود</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="8">
+    <span class="q-text"><span class="q-num">۸</span> کدام‌یک از منابع انرژی زیر، تجدیدپذیر است؟</span>
+    <div class="options">
+      <label><input type="radio" name="q8" value="a"> نفت</label>
+      <label><input type="radio" name="q8" value="b"> زغال‌سنگ</label>
+      <label><input type="radio" name="q8" value="c"> گاز طبیعی</label>
+      <label><input type="radio" name="q8" value="d"> انرژی خورشیدی</label>
+    </div>
+  </div>
+
+  <!-- ============ بخش ۲: درست / غلط ============ -->
+  <span class="section-title">بخش دوم: درست یا غلط (۵ نمره)</span>
+
+  <div class="question" data-q="9">
+    <span class="q-text"><span class="q-num">۹</span> همهٔ سلول‌های بدن انسان هسته دارند.</span>
+    <div class="tf-group">
+      <label><input type="radio" name="q9" value="true"> درست</label>
+      <label><input type="radio" name="q9" value="false"> غلط</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="10">
+    <span class="q-text"><span class="q-num">۱۰</span> در فتوسنتز، گیاهان گاز کربن‌دی‌اکسید را جذب و اکسیژن آزاد می‌کنند.</span>
+    <div class="tf-group">
+      <label><input type="radio" name="q10" value="true"> درست</label>
+      <label><input type="radio" name="q10" value="false"> غلط</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="11">
+    <span class="q-text"><span class="q-num">۱۱</span> در تغییر فیزیکی، ماهیت و ساختار مولکولی ماده تغییر می‌کند.</span>
+    <div class="tf-group">
+      <label><input type="radio" name="q11" value="true"> درست</label>
+      <label><input type="radio" name="q11" value="false"> غلط</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="12">
+    <span class="q-text"><span class="q-num">۱۲</span> آهنربا می‌تواند به مس و آلومینیوم جذب شود.</span>
+    <div class="tf-group">
+      <label><input type="radio" name="q12" value="true"> درست</label>
+      <label><input type="radio" name="q12" value="false"> غلط</label>
+    </div>
+  </div>
+
+  <div class="question" data-q="13">
+    <span class="q-text"><span class="q-num">۱۳</span> خون در سرخرگ‌ها عمدتاً از قلب دور می‌شود و در سیاهرگ‌ها به سمت قلب بازمی‌گردد.</span>
+    <div class="tf-group">
+      <label><input type="radio" name="q13" value="true"> درست</label>
+      <label><input type="radio" name="q13" value="false"> غلط</label>
+    </div>
+  </div>
+
+  <!-- ============ بخش ۳: کوتاه پاسخ ============ -->
+  <span class="section-title">بخش سوم: کوتاه پاسخ (۵ نمره)</span>
+
+  <div class="question" data-q="14">
+    <span class="q-text"><span class="q-num">۱۴</span> نام اندامکی را بنویسید که محل ذخیرهٔ اطلاعات ژنتیکی سلول است.</span>
+    <input type="text" name="q14" placeholder="پاسخ خود را بنویسید...">
+  </div>
+
+  <div class="question" data-q="15">
+    <span class="q-text"><span class="q-num">۱۵</span> گاز حاصل از تنفس سلولی که به هوا بازمی‌گردد، چه نام دارد؟</span>
+    <input type="text" name="q15" placeholder="پاسخ خود را بنویسید...">
+  </div>
+
+  <div class="question" data-q="16">
+    <span class="q-text"><span class="q-num">۱۶</span> واحدی که برای اندازه‌گیری جریان الکتریکی به کار می‌رود، چیست؟</span>
+    <input type="text" name="q16" placeholder="پاسخ خود را بنویسید...">
+  </div>
+
+  <div class="question" data-q="17">
+    <span class="q-text"><span class="q-num">۱۷</span> نام فرایندی را بنویسید که در آن گیاه با کمک نور خورشید، غذای خود را می‌سازد.</span>
+    <input type="text" name="q17" placeholder="پاسخ خود را بنویسید...">
+  </div>
+
+  <div class="question" data-q="18">
+    <span class="q-text"><span class="q-num">۱۸</span> یکی از راه‌های انتقال گرمای خورشید به زمین را نام ببرید.</span>
+    <input type="text" name="q18" placeholder="پاسخ خود را بنویسید...">
+  </div>
+
+  <div class="btn-area">
+    <button id="submitBtn" onclick="submitQuiz()">نمایش نتایج</button>
+    <button id="resetBtn" onclick="resetQuiz()">آزمون مجدد</button>
+  </div>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+/* ---------- کلید پاسخ‌ها ---------- */
+const answers = {
+  q1: "b", q2: "c", q3: "a", q4: "b",
+  q5: "b", q6: "c", q7: "c", q8: "d",
+  q9: "false", q10: "true", q11: "false", q12: "false", q13: "true",
+  q14: ["هسته", "هسته سلول", "هستهٔ سلول"],
+  q15: ["کربن دی اکسید", "دی اکسید کربن", "کربن‌دی‌اکسید", "co2", "CO2"],
+  q16: ["آمپر", "امپر", "آمپر(A)"],
+  q17: ["فتوسنتز"],
+  q18: ["تابش", "تشعشع", "تابشی"]
+};
+
+/* ---------- ابزار نرمال‌سازی متن فارسی ---------- */
+function normalize(str) {
+  return str
+    .replace(/\u200c/g, " ")          // نیم‌فاصله به فاصله
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[ًٌٍَُِّْ]/g, "")       // اعراب
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+/* ---------- ثبت پاسخ کاربران ---------- */
+function getUserAnswer(qNum, type) {
+  if (type === "text") {
+    return document.querySelector(`input[name="q${qNum}"]`).value;
+  }
+  const checked = document.querySelector(`input[name="q${qNum}"]:checked`);
+  return checked ? checked.value : null;
+}
+
+/* ---------- نمایش پاسخ صحیح ---------- */
+function showCorrectAnswer(questionEl, qNum, type) {
+  const existing = questionEl.querySelector(".correct-answer");
+  if (existing) existing.remove();
+
+  let text = "";
+  const ans = answers["q" + qNum];
+
+  if (type === "mcq") {
+    const map = { a: "گزینه ۱", b: "گزینه ۲", c: "گزینه ۳", d: "گزینه ۴" };
+    const labelText = questionEl.querySelector(`input[value="${ans}"]`)?.parentElement?.textContent.trim();
+    text = "پاسخ صحیح: " + (labelText || map[ans]);
+  } else if (type === "tf") {
+    text = "پاسخ صحیح: " + (ans === "true" ? "درست" : "غلط");
+  } else {
+    text = "پاسخ صحیح: " + ans[0];
+  }
+
+  const span = document.createElement("span");
+  span.className = "correct-answer";
+  span.textContent = text;
+  questionEl.appendChild(span);
+}
+
+/* ---------- تصحیح آزمون ---------- */
+function submitQuiz() {
+  let score = 0;
+  const total = 18;
+
+  // پاک‌سازی نمایش قبلی
+  document.querySelectorAll(".correct-answer").forEach(e => e.remove());
+  document.querySelectorAll(".question").forEach(q => {
+    q.classList.remove("wrong-highlight", "right-highlight");
+  });
+
+  /* --- سوالات چند گزینه‌ای (۱ تا ۸) --- */
+  for (let i = 1; i <= 8; i++) {
+    const qEl = document.querySelector(`.question[data-q="${i}"]`);
+    const userAns = getUserAnswer(i, "mcq");
+    const correct = answers["q" + i];
+    if (userAns === correct) {
+      score++;
+      qEl.classList.add("right-highlight");
+    } else {
+      qEl.classList.add("wrong-highlight");
+      showCorrectAnswer(qEl, i, "mcq");
+    }
+  }
+
+  /* --- سوالات درست/غلط (۹ تا ۱۳) --- */
+  for (let i = 9; i <= 13; i++) {
+    const qEl = document.querySelector(`.question[data-q="${i}"]`);
+    const userAns = getUserAnswer(i, "tf");
+    const correct = answers["q" + i];
+    if (userAns === correct) {
+      score++;
+      qEl.classList.add("right-highlight");
+    } else {
+      qEl.classList.add("wrong-highlight");
+      showCorrectAnswer(qEl, i, "tf");
+    }
+  }
+
+  /* --- سوالات کوتاه پاسخ (۱۴ تا ۱۸) --- */
+  for (let i = 14; i <= 18; i++) {
+    const qEl = document.querySelector(`.question[data-q="${i}"]`);
+    const userAns = normalize(getUserAnswer(i, "text"));
+    const accepted = answers["q" + i].map(normalize);
+
+    if (userAns && accepted.some(a => userAns === a || userAns.includes(a))) {
+      score++;
+      qEl.classList.add("right-highlight");
+    } else {
+      qEl.classList.add("wrong-highlight");
+      showCorrectAnswer(qEl, i, "text");
+    }
+  }
+
+  /* --- نمایش نتیجه --- */
+  const resultBox = document.getElementById("result");
+  const percent = Math.round((score / total) * 100);
+
+  resultBox.style.display = "block";
+  resultBox.className = percent >= 50 ? "result-pass" : "result-fail";
+
+  let message = "";
+  if (percent === 100) message = "🏆 عالی! همهٔ پاسخ‌ها درست بود. ";
+  else if (percent >= 80) message = "🌟 خیلی خوب! تسلط بالایی داری. ";
+  else if (percent >= 50) message = "👍 قابل قبول، اما جای پیشرفت داری. ";
+  else message = "📚 نیاز به مرور بیشتری داری. ";
+
+  resultBox.innerHTML = `
+    ${message}<br>
+    نمرهٔ شما: <strong>${score}</strong> از <strong>${total}</strong>
+    <div class="score-line">(معادل ${percent}٪)</div>
+    <div class="score-line">پاسخ‌های صحیح با رنگ سبز و پاسخ‌های نادرست با رنگ قرمز مشخص شده‌اند.</div>
+  `;
+
+  resultBox.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+/* ---------- بازنشانی آزمون ---------- */
+function resetQuiz() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('input[type="text"]').forEach(t => t.value = "");
+  document.querySelectorAll(".correct-answer").forEach(e => e.remove());
+  document.querySelectorAll(".question").forEach(q => {
+    q.classList.remove("wrong-highlight", "right-highlight");
+  });
+  const resultBox = document.getElementById("result");
+  resultBox.style.display = "none";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
